@@ -15,5 +15,5 @@ Plex lacks some functionalities to organize music playlists. MetahelperFP fills 
 
 ## Availability 
 
-Metahelper will be available on ios devices soon.
+Metahelper is available for ios devices and mac silicon.
 
