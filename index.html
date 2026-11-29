@@ -2,392 +2,1604 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - MetahelperFP</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --text: #1f2937;
-            --text-light: #4b5563;
-            --bg: #f9fafb;
-            --card-bg: #ffffff;
-            --border: #e5e7eb;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetahelperFP — Playlist Companion Organizer for Plex</title>
+  <meta name="description"
+    content="MetahelperFP is the dedicated iOS companion app to organize, reorder, intelligently shuffle, deduplicate, and merge your Plex music playlists." />
+  <meta name="keywords"
+    content="MetahelperFP, Plex,  Playlist, Shuffle, Deduplicate, Merge, Sort, Playlist manager, Plex music organizer, Plex playlist editor, reorder Plex playlists, shuffle Plex playlist, artist balanced shuffle, album balanced shuffle, deduplicate Plex playlist, copy, Plexamp" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="MetahelperFP" />
+  <meta name="theme-color" content="#0e3f55" />
+  <meta name="apple-itunes-app" content="app-id=6806371924" />
+  <link rel="icon" type="image/png" href="pics/iconday.png" />
+  <link rel="apple-touch-icon" href="pics/iconday.png" />
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --primary: #3b82f6;
-                --text: #f3f4f6;
-                --text-light: #9ca3af;
-                --bg: #111827;
-                --card-bg: #1f2937;
-                --border: #374151;
-            }
-        }
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MetahelperFP — Playlist Companion Organizer for Plex" />
+  <meta property="og:description"
+    content="Organize, reorder, intelligently shuffle, deduplicate, and merge your Plex music playlists on iPhone and iPad." />
+  <meta property="og:image" content="pics/appstoreheader.png" />
+  <meta property="og:locale" content="en_US" />
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.65;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 40px 20px;
-        }
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MetahelperFP — Playlist Companion Organizer for Plex" />
+  <meta name="twitter:description"
+    content="The dedicated iOS companion app to organize, reorder, intelligently shuffle, deduplicate, and merge your Plex music playlists." />
+  <meta name="twitter:image" content="pics/appstoreheader.png" />
 
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
-        }
+  <!-- Structured Data for Google Search Bot (SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MetahelperFP",
+    "operatingSystem": "iOS, iPadOS",
+    "applicationCategory": "MusicApplication",
+    "description": "Companion app for Plex Media Server to organize, reorder, intelligently shuffle, deduplicate, search, and merge music playlists.",
+    "downloadUrl": "https://apps.apple.com/us/app/metahelperfp/id6806371924",
+    "softwareRequirements": "iOS 16.0 or later",
+    "featureList": [
+      "Reorder Plex playlists and custom groups",
+      "Intelligent Artist-Balanced and Album-Balanced Shuffle",
+      "Batch track operations (Move to Top, Bottom, After, Delete)",
+      "Deep search across all Plex playlists",
+      "Merge and deduplicate playlists",
+      "Copy playlist tracks to Plex collections"
+    ]
+  }
+  </script>
 
-        .lang-switch {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-        }
+  <style>
+    /* -------------------------------------------------------------
+       THEME & COLOR VARIABLES
+       Matching the dominant header background (#0e3f55)
+    ------------------------------------------------------------- */
+    :root {
+      --bg-primary: #0e3f55;
+      --bg-darker: #082635;
+      --bg-deep: #051a24;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --bg-card-hover: rgba(255, 255, 255, 0.10);
+      --border-color: rgba(255, 255, 255, 0.14);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text-main: #f0f6fa;
+      --text-muted: #a6c5d5;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #22d3ee;
+      --accent-teal: #14b8a6;
+      --accent-amber: #f59e0b;
+      --max-width: 1140px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
 
-        .lang-btn {
-            display: inline-block;
-            padding: 8px 16px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 8px;
-            color: var(--primary);
-            background: rgba(37, 99, 235, 0.08);
-            transition: background 0.2s ease;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .lang-btn:hover {
-            background: rgba(37, 99, 235, 0.16);
-        }
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 50% 0%, #1a5873 0%, transparent 65%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-darker) 60%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-        h1 {
-            font-size: 28px;
-            font-weight: 800;
-            margin-top: 0;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
 
-        .date {
-            color: var(--text-light);
-            font-size: 14px;
-            margin-bottom: 28px;
-        }
+    a:hover {
+      color: var(--accent-cyan);
+    }
 
-        h2 {
-            font-size: 19px;
-            font-weight: 700;
-            margin-top: 32px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 6px;
-            color: var(--text);
-        }
+    /* -------------------------------------------------------------
+       NAVIGATION
+    ------------------------------------------------------------- */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 63, 85, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.85rem 1.5rem;
+    }
 
-        p,
-        li {
-            color: var(--text-light);
-            font-size: 15px;
-        }
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-        ul {
-            padding-left: 24px;
-            margin: 12px 0;
-        }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+    }
 
-        li {
-            margin-bottom: 6px;
-        }
+    .nav-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
 
-        .divider {
-            margin: 60px 0;
-            border: 0;
-            border-top: 2px dashed var(--border);
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
 
-        .contact-box {
-            background: rgba(0, 0, 0, 0.02);
-            padding: 16px 20px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            margin: 16px 0;
-        }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-        @media (max-width: 600px) {
-            body {
-                padding: 16px 12px;
-            }
+    .nav-links a:hover {
+      color: #ffffff;
+    }
 
-            .container {
-                padding: 24px 18px;
-            }
-        }
-    </style>
+    .btn-nav-download {
+      background: #ffffff;
+      color: #0c3345 !important;
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-nav-download:hover {
+      background: #e0f2fe;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       HEADER / HERO SECTION
+    ------------------------------------------------------------- */
+    .hero-header {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: 1.5rem;
+    }
+
+    .hero-image-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      position: relative;
+    }
+
+    .hero-image-container {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--border-color);
+      background-color: #0e3f55;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    /* Soft bottom blend to transition smoothly into page content */
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(14, 63, 85, 0.05) 0%, rgba(14, 63, 85, 0.15) 75%, rgba(14, 63, 85, 0.95) 100%);
+    }
+
+    .hero-caption {
+      margin-top: 2rem;
+      padding: 0 1.5rem;
+      max-width: 780px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 50%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+
+    /* -------------------------------------------------------------
+       MAIN CONTENT CONTAINER
+    ------------------------------------------------------------- */
+    .page-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    .section-block {
+      margin-top: 5rem;
+      scroll-margin-top: 6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* -------------------------------------------------------------
+       SECTION A: WHAT IS METAHELPERFP
+    ------------------------------------------------------------- */
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-lead {
+      font-size: 1.15rem;
+      color: #e2f1f8;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+      line-height: 1.7;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+      line-height: 1.75;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .highlight-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+    }
+
+    .highlight-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .highlight-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* -------------------------------------------------------------
+       SECTION B: WHAT CAN METAHELPERFP DO (FEATURES)
+    ------------------------------------------------------------- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      outline: none;
+    }
+
+    .feature-card:hover,
+    .feature-card:focus-visible {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .feature-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .feature-more {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .feature-card:hover .feature-more {
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    /* -------------------------------------------------------------
+       FEATURE DETAIL MODAL
+    ------------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(3, 18, 26, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal-dialog {
+      background: linear-gradient(165deg, #104861 0%, #092c3c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-lg);
+      max-width: 940px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.75);
+      animation: modalSlideUp 0.22s ease-out;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(5, 26, 36, 0.45);
+      flex-shrink: 0;
+    }
+
+    .modal-topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .modal-tag-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.06);
+    }
+
+    .modal-body {
+      padding: 1.75rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .modal-media {
+      background: rgba(5, 26, 36, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .modal-media img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .modal-media-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      gap: 0.5rem;
+    }
+
+    .modal-info h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-info p {
+      white-space: pre-line;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .modal-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+      color: #e2f1f8;
+    }
+
+    .modal-bullets li::before {
+      content: "✓";
+      color: var(--accent-cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      background: rgba(5, 26, 36, 0.45);
+      flex-shrink: 0;
+    }
+
+    .modal-nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      padding: 0.45rem 0.95rem;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-nav-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-blue);
+    }
+
+    .modal-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .modal-backdrop {
+        padding: 0.65rem;
+        align-items: flex-end;
+      }
+
+      .modal-dialog {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+
+      .modal-body {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+        gap: 1.25rem;
+      }
+
+      .modal-media img {
+        max-height: 320px;
+      }
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .icon-blue {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .icon-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .icon-purple {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+    }
+
+    .icon-amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .icon-rose {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+
+    .icon-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.28);
+    }
+
+    .feature-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-body {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* -------------------------------------------------------------
+       SECTION C: FAQ (ACCORDION)
+    ------------------------------------------------------------- */
+    .faq-container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .faq-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .faq-item[open] {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .faq-question {
+      padding: 1.25rem 1.5rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon-arrow {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-blue);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item[open] .faq-icon-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 1.5rem 1.35rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1rem;
+    }
+
+    /* -------------------------------------------------------------
+       SECTION D: DOWNLOAD ON THE APP STORE (CTA)
+    ------------------------------------------------------------- */
+    .download-banner {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.28) 0%, rgba(13, 148, 136, 0.28) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .download-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .download-title {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.025em;
+    }
+
+    .download-subtitle {
+      font-size: 1.15rem;
+      color: #c9e4f3;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .app-store-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: #000000;
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .app-store-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
+
+    .app-store-apple-logo {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .app-store-text-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .app-store-subtext {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .app-store-maintext {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .download-meta {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* -------------------------------------------------------------
+       FOOTER
+    ------------------------------------------------------------- */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-deep);
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-disclaimer {
+      max-width: 700px;
+      font-size: 0.78rem;
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 
 <body>
+  <!-- -------------------------------------------------------------
+       STICKY TOP NAVIGATION
+  ------------------------------------------------------------- -->
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">
+        <img src="pics/iconday.png" alt="MetahelperFP Icon" class="nav-brand-icon" />
+        <span>MetahelperFP</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li>
+          <a href="#download" class="btn-nav-download">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
-    <div class="container">
+  <!-- -------------------------------------------------------------
+       HERO & HEADER BANNER
+       Uses appstoreheader.png seamlessly matched with #0e3f55
+  ------------------------------------------------------------- -->
+  <header class="hero-header">
+    <div class="hero-image-wrapper">
+      <div class="hero-image-container">
+        <img src="pics/appstoreheader.png" alt="MetahelperFP — App Store Header Banner" class="hero-image"
+          loading="eager" />
+        <div class="hero-image-overlay"></div>
+      </div>
+    </div>
+    <br>
 
-        <!-- Language Quick Navigation -->
-        <div class="lang-switch">
-            <a href="#english" class="lang-btn">English Version</a>
-            <a href="#german" class="lang-btn">Deutsche Fassung</a>
+    <h1 class="hero-title">
+      <span>Master</span> Your Playlists on Plex
+    </h1>
+    <p class="hero-description">
+      You can do more with your playlists: MetahelperfP is your tool to experience your playlists in a new way.
+      <br> Take control.
+    </p>
+    </div>
+  </header>
+
+  <!-- -------------------------------------------------------------
+       MAIN CONTENT CONTAINER
+  ------------------------------------------------------------- -->
+  <main class="page-container">
+
+    <!-- -----------------------------------------------------------
+         SECTION A: WHAT IS METAHELPERFP
+    ------------------------------------------------------------ -->
+    <section id="about" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">Overview</span>
+        <h2 class="section-title">What is MetahelperFP?</h2>
+        <p class="section-subtitle">
+          Metahelper for Plex is your tool to take control over your playlists. </br>The way your favorite player sees
+          them. What is
+          played. And in which order.
+        </p></br>
+        <p class="section-subtitle">
+          <strong>This and more:</strong>
+        </p></br>
+        </p> <strong>Reorder your playlists:</strong></p>Always wanted to have that 'Christmas Songs' playlist out of
+        sight at the very back? Use MetahelperFP.
+        </br>
+        <strong>Deduplicate:</strong> </p> Annoyed by duplicate songs in your favorite playlist? Remove them with
+        MetahelperFP. </br>
+        <strong>Search:</strong> </p> Is that song already in one of your playlists? Search across all playlists to find
+        out. </br>
+        <strong>Merge:</strong> </p> Have tracks from 2 or more playlist in one? Merge them with MetahelperFP. </br>
+        <strong>Intelligent Shuffle:</strong> </p> Annoyed that the same artist is played back-to-back? Use Intelligent
+        shuffle. </br>
+        <strong>Copy:</strong> </p> Want to have that track in the other playlist? Done. </br>
+        </p></br>
+        <p class="section-subtitle">
+          Metahelper for Plex is not a player. All changes made are saved toyour Plex server so that your player can
+          pick it
+          up. Your audio files remain completely untouched.
+        </p></br>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------
+         SECTION B: WHAT CAN METAHELPERFP DO
+    ------------------------------------------------------------ -->
+    <section id="features" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">What Can MetahelperFP Do?</h2>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="0" aria-label="Reorder Playlists details">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Reorder Playlists</h3>
+            </div>
+            <p class="feature-body">
+              Put your favorite playlist first, the 'Christmas Songs' last in your player. Plex does not support nested
+              playlists. This comes close.
+            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to &rarr;</span>
+          </div>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- ENGLISH VERSION              -->
-        <!-- ================================================================= -->
-        <section id="english">
-            <h1>Privacy Policy</h1>
-            <p class="date">Last updated: August 2026</p>
-
-            <h2>1. Data Controller</h2>
-            <div class="contact-box">
-                <p><strong>CieGie - G Baur</strong><br>
-                    Koenigsweg 72, 14163 Berlin, Germany<br>
-                    Email: <a href="mailto:ciegie@icloud.com" style="color: var(--primary);">ciegie@icloud.com</a></p>
+        <!-- Feature 2 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="1" aria-label="Intelligent Shuffle">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5"></path>
+                  <path d="M4 20L21 3"></path>
+                  <path d="M21 16v5h-5"></path>
+                  <path d="M15 15l6 6"></path>
+                  <path d="M4 4l5 5"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Intelligent Shuffle</h3>
             </div>
+            <p class="feature-body">
+              Prevent runs of the same artist or album in a row when shuffling.
+              <br>Plex' own shuffle uses a pure random algorithm which can lead to clusters of the same artist or album
+              playing back-to-back.
+            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to &rarr;</span>
+          </div>
+        </div>
 
-            <h2>2. Overview & Privacy Principles</h2>
-            <p>
-                Your privacy is of the utmost importance to us. <strong>MetahelperFP</strong> is designed to protect
-                your personal information with a strict "privacy-by-design" approach:
-            </p>
-            <ul>
-                <li>The developer does not operate any backend servers that collect, receive, or store your personal
-                    data.</li>
-                <li>The app contains <strong>no advertisements</strong> and <strong>no tracking mechanisms</strong>.
-                </li>
-                <li>No third-party analytics, diagnostic, or crash-reporting SDKs are embedded.</li>
-            </ul>
-            <p>
-                MetahelperFP functions as a client application to manage and interact directly with your Plex Media
-                Server.
-            </p>
-
-            <h2>3. Connection to Plex Media Server</h2>
-            <p>
-                To use MetahelperFP, you connect directly to your own Plex Media Server or sign in via official Plex
-                authentication services.
-            </p>
-            <p>
-                During authentication and operation, all connection data and tokens are transmitted directly and
-                securely between your device and Plex services / your Plex Media Server. <strong>None of this data is
-                    ever routed through or accessible to servers operated by the developer.</strong>
-            </p>
-
-            <h2>4. Locally Stored Data</h2>
-            <p>
-                To maintain functionality and keep you signed in, the app stores necessary settings locally on your
-                device:
-            </p>
-            <ul>
-                <li>Connection endpoints and server identifiers for your Plex Media Server</li>
-                <li>Authentication tokens and session tokens</li>
-                <li>Local application preferences and cache</li>
-            </ul>
-            <p>
-                This data is stored exclusively in your device’s secure local application storage. The developer has no
-                access to this data.
-            </p>
-
-            <h2>5. Media and Usage Data</h2>
-            <p>
-                To perform playlist organization, deduplication, and metadata inspection, the app reads library data
-                provided by your connected Plex Media Server. This may include:
-            </p>
-            <ul>
-                <li>Media item titles, tracks, albums, and artists</li>
-                <li>Playlists and playback statuses</li>
-                <li>Ratings and library structures</li>
-            </ul>
-            <p>
-                All processing is performed locally on your device or directly against your own Plex Media Server. No
-                media or usage data is gathered or analyzed by the developer.
-            </p>
-
-            <h2>6. In-App Purchases and Subscriptions</h2>
-            <p>
-                Optional premium subscriptions (MetahelperFP Premium) are processed exclusively through Apple’s secure
-                In-App Purchase system (StoreKit).
-            </p>
-            <p>
-                All payment transactions, billing, and subscription renewals are handled directly by Apple in accordance
-                with Apple's Privacy Policy. The developer does not receive, process, or store any financial or credit
-                card information.
-            </p>
-
-            <h2>7. No Advertising, Tracking, or Third-Party Analytics</h2>
-            <p>
-                MetahelperFP is completely ad-free and tracking-free. We do not create user profiles, do not track you
-                across other apps or websites, and do not sell or share any user data with third parties.
-            </p>
-
-            <h2>8. Data Retention and Deletion</h2>
-            <p>
-                Locally stored data remains on your device for as long as you use the application. You can remove all
-                locally stored data at any time by signing out, resetting the app, or uninstalling the app from your
-                device.
-            </p>
-
-            <h2>9. Your Rights under GDPR / DSGVO</h2>
-            <p>
-                Under the General Data Protection Regulation (GDPR), you have the right to access, rectification,
-                erasure, restriction of processing, data portability, and the right to object to any processing. Because
-                we do not store any personal data on external servers, you have direct control over your data directly
-                on your device.
-            </p>
-            <p>
-                For any privacy-related inquiries, you may contact the controller at <a href="mailto:ciegie@icloud.com"
-                    style="color: var(--primary);">ciegie@icloud.com</a>.
-            </p>
-
-            <h2>10. Changes to this Privacy Policy</h2>
-            <p>
-                We may update this Privacy Policy from time to time to reflect changes in app functionality or legal
-                requirements. The currently effective version will always be published on this page.
-            </p>
-        </section>
-
-        <!-- Visual Divider -->
-        <hr class="divider">
-
-        <!-- ================================================================= -->
-        <!-- GERMAN VERSION (Datenschutzerklärung)                             -->
-        <!-- ================================================================= -->
-        <section id="german">
-            <h1>Datenschutzerklärung</h1>
-            <p class="date">Stand: August 2026</p>
-
-            <h2>1. Verantwortlicher</h2>
-            <div class="contact-box">
-                <p><strong>CieGie - G Baur</strong><br>
-                    Koenigsweg 72, 14163 Berlin<br>
-                    E-Mail: <a href="mailto:ciegie@icloud.com" style="color: var(--primary);">ciegie@icloud.com</a></p>
+        <!-- Feature 3 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="2"
+          aria-label="Copy from Playlist to Playlist details">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-emerald">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">Copy from Playlist to Playlist</h3>
             </div>
+            <p class="feature-body">
+              Copy one or more songs from one playlist to another or create a new one.
+              <br>Plex does not offer a copying function in its playlist view.
+            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to &rarr;</span>
+          </div>
+        </div>
 
-            <h2>2. Überblick</h2>
-            <p>
-                Der Schutz Ihrer persönlichen Daten wird von uns strikt beachtet.
+        <!-- Feature 4 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="3"
+          aria-label="Search across Playlists details">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Search across Playlists</h3>
+            </div>
+            <p class="feature-body">
+              Find out if that song is in a playlist of yours and in which of them.
+              <br>In Plex, a track does not know in which playlist it lives. Metahelper performa a full database search
+              to
+              help.
             </p>
-            <p>
-                Die App selbst erhebt, speichert oder verarbeitet keine personenbezogenen Daten auf eigenen Servern des
-                Entwicklers. Die App verwendet keine Werbe- oder Trackingdienste und setzt keine Analyse- oder
-                Crash-Reporting-Dienste ein.
-            </p>
-            <p>
-                Die App dient als Client zur Verbindung mit einem Plex Media Server.
-            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to&rarr;</span>
+          </div>
+        </div>
 
-            <h2>3. Verbindung mit Plex</h2>
-            <p>
-                Zur Nutzung der App kann eine Verbindung zu einem Plex Media Server erforderlich sein.
+        <!-- Feature 5 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="4" aria-label="Deduplicate">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">Dedupe</h3>
+            </div>
+            <p class="feature-body">
+              Find out if you have a duplicates of a song in your playlist and remove it. Even with spelling variations.
+              <br> Plex has no dedupe functions.
             </p>
-            <p>
-                Hierzu kann sich der Nutzer mit einem bereits bestehenden Plex-Konto anmelden oder die Verbindung zu
-                seinem Plex Media Server über die von der App bereitgestellte Anmeldefunktion herstellen.
-            </p>
-            <p>
-                Im Rahmen der Nutzung werden die für die Verbindung und Authentifizierung erforderlichen Informationen
-                zwischen dem Nutzergerät und den jeweils verwendeten Plex-Diensten bzw. dem Plex Media Server
-                übertragen.
-            </p>
-            <p>
-                Die Verarbeitung dieser Daten erfolgt niemals auf Servern des Entwicklers der App.
-            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to&rarr;</span>
+          </div>
+        </div>
 
-            <h2>4. Lokal gespeicherte Daten</h2>
-            <p>
-                Die App kann Informationen lokal auf dem Gerät des Nutzers speichern, soweit dies für die Nutzung und
-                Aufrechterhaltung der Verbindung erforderlich ist:
+        <!-- Feature 6 -->
+        <div class="feature-card" role="button" tabindex="0" data-feature="5" aria-label="Merge details">
+          <div>
+            <div class="feature-header">
+              <div class="feature-icon-wrapper icon-rose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Merge</h3>
+            </div>
+            <p class="feature-body">
+              Combine two or more playlists to a new one with a tap.
+              <br> Much quicker than in Plex.
             </p>
-            <ul>
-                <li>Informationen zur Verbindung mit dem Plex Media Server</li>
-                <li>Authentifizierungsinformationen oder Zugriffstoken</li>
-                <li>Lokale Einstellungen und Cache der App</li>
-                <li>Daten, die technisch erforderlich sind, um die Verbindung mit Plex zu ermöglichen</li>
-            </ul>
-            <p>
-                Diese Daten werden ausschließlich lokal auf dem Gerät bzw. im lokalen Speicher der von der App
-                verwendeten Anwendungskomponenten gespeichert. Der Entwickler der App erhält keinen Zugriff auf diese
-                Daten.
-            </p>
+          </div>
+          <div class="feature-footer">
+            <span class="feature-more">How to &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <h2>5. Medien- und Nutzungsdaten</h2>
-            <p>
-                Die App kann zur Erfüllung ihrer Funktion auf Daten zugreifen, die von dem verbundenen Plex Media Server
-                bereitgestellt werden:
-            </p>
-            <ul>
-                <li>Informationen über Medieninhalte (Titel, Tracks, Alben, Interpreten)</li>
-                <li>Wiedergabestatus</li>
-                <li>Playlists</li>
-                <li>Bewertungen und Bibliotheksinformationen</li>
-            </ul>
-            <p>
-                Diese Daten werden ausschließlich zur Bereitstellung der Funktionen der App verarbeitet und nicht vom
-                Entwickler der App zu eigenen Analyse-, Werbe- oder Trackingzwecken gesammelt.
-            </p>
+    <!-- -----------------------------------------------------------
+         SECTION C: FAQ
+    ------------------------------------------------------------ -->
+    <section id="faq" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">Questions & Answers</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">
+        </p>
+      </div>
 
-            <h2>6. In-App-Käufe und Abonnements</h2>
-            <p>
-                Optionale Premium-Abonnements (MetahelperFP Premium) werden ausschließlich über das In-App-Kauf-System
-                von Apple (StoreKit) abgewickelt.
-            </p>
-            <p>
-                Die Zahlungsabwicklung erfolgt direkt über Apple gemäß den Datenschutzrichtlinien von Apple. Der
-                Entwickler erhält und speichert zu keinem Zeitpunkt Zahlungs- oder Kreditkartendaten.
-            </p>
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <details class="faq-item" open>
+          <summary class="faq-question">
+            <span>Can I safely use this app with my Plex Media Server?</span>
+            <svg class="faq-icon-arrow" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="faq-answer">
+            <strong>Yes.</strong> MetahelperFP uses the official Plex protocol to link to your server. It stores
+            credentials and configurations purely on your own device (local storage). There is no other server than your
+            own plex server involved.
+            <br>To revoke the authorization token used by this app at any time, log in to your Plex Web App
+            (https://app.plex.tv), go to Settings &rarr; Authorized Devices, locate "Metahelper FP", and click the red
+            "X" (Remove) next to it. This permanently invalidates the token. You would need to reauthenticate to use
+            this app again.
+            <br /> </p>
+          </div>
+        </details>
 
-            <h2>7. Keine Werbung und kein Tracking</h2>
-            <p>
-                Die App verwendet keine Werbung.
-            </p>
-            <p>
-                Die App verwendet keine Dienste zur Erstellung von Nutzerprofilen, zur Analyse des Nutzerverhaltens oder
-                zum Tracking von Nutzern über Apps oder Websites hinweg.
-            </p>
 
-            <h2>8. Speicherung und Löschung</h2>
+        <!-- FAQ 2 -->
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>Does it work for managed users and shared guests?</span>
+            <svg class="faq-icon-arrow" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="faq-answer">
             <p>
-                Die von der App lokal gespeicherten Daten verbleiben grundsätzlich auf dem Gerät des Nutzers, solange
-                sie für die Nutzung der App erforderlich sind.
+              Yes. Every user with access to the Plex server can manage, organize, and reorder their own user playlists.
+              However, features requiring server-level library
+              metadata modification (such as Collections) are restricted to server owners.
             </p>
-            <p>
-                Der Nutzer kann lokal gespeicherte Daten jederzeit durch Abmeldung, Zurücksetzen der App oder Löschen
-                der App entfernen.
-            </p>
+          </div>
+        </details>
 
-            <h2>9. Rechte der Nutzer nach DSGVO</h2>
+        <!-- FAQ 3 -->
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>What features are included in Free vs. Premium?</span>
+            <svg class="faq-icon-arrow" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="faq-answer">
             <p>
-                Soweit personenbezogene Daten verarbeitet werden, stehen Nutzern die gesetzlichen Datenschutzrechte nach
-                der DSGVO zu (Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und
-                Widerspruch).
+              The Search across playlists module is completely free to use without restrictions. Others are available
+              through an in-app subscription. Test them 7-days for free.
+              <br>After the trial period, you can continue to use the free features. You can also switch from a monthly
+              to
+              an annual subscription at any time in the Apple App Store, and the remaining balance of your current month
+              is credited toward the new plan.
             </p>
-            <p>
-                Für Datenschutzanfragen können Sie sich an die unter Ziffer 1 genannte Kontaktadresse wenden: <a
-                    href="mailto:ciegie@icloud.com" style="color: var(--primary);">ciegie@icloud.com</a>.
-            </p>
+          </div>
+        </details>
 
-            <h2>10. Änderungen dieser Datenschutzerklärung</h2>
+        <!-- FAQ 4 -->
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span>Which devices and operating systems are supported?</span>
+            <svg class="faq-icon-arrow" viewBox="0 0 24 24">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="faq-answer">
             <p>
-                Diese Datenschutzerklärung kann angepasst werden, wenn sich der Funktionsumfang der App oder die Art der
-                Datenverarbeitung ändert. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.
+              MetahelperFP is developed for iPhone and
+              iPad running iOS 17 and later, but it will also work on macs with silicon chips.
             </p>
-        </section>
+          </div>
+        </details>
+      </div>
+    </section>
 
+    <!-- -----------------------------------------------------------
+         SECTION D: DOWNLOAD ON THE APP STORE - https://toolbox.marketingtools.apple.com/de-de/app-store/us/app/6806371924
+    ------------------------------------------------------------ -->
+    <section id="download" class="section-block">
+      <div class="download-banner">
+        <h2 class="download-title">Download on the App Store</h2>
+        <p class="download-subtitle">
+          Test Metahelper for Plex 7-days for free.
+        </p>
+
+        <a href="https://apps.apple.com/us/app/metahelperfp/id6806371924?itscg=30200&itsct=apps_box_badge&mttnsubad=6806371924"
+          target="_blank" rel="noopener noreferrer" style="display: inline-block;">
+          <img
+            src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1791590400"
+            alt="Download on the App Store"
+            style="width: 244px; height: 82px; vertical-align: middle; object-fit: contain;" />
+        </a>
+
+        <div class="download-meta">
+          <span>Requires iOS 17 or later • Designed for iPhone and iPad. Works on M-series Macs too.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- -------------------------------------------------------------
+       FOOTER
+  ------------------------------------------------------------- -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="../PrivacyPolicy.html">Privacy Policy</a></li>
+      </ul>
+      <p class="footer-disclaimer">
+        Plex is a registered trademark of Plex GmbH. MetahelperFP is an independent companion application and is not
+        affiliated with, endorsed, or sponsored by Plex GmbH or Apple Inc.
+      </p>
+      <p>&copy; 2026 MetahelperFP. All rights reserved.</p>
     </div>
+  </footer>
 
+  <!-- -------------------------------------------------------------
+       FEATURE DETAIL MODAL
+  ------------------------------------------------------------- -->
+  <div id="feature-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-topbar-title">
+          <span id="modal-title">Feature Title</span>
+          <span id="modal-tag" class="modal-tag-pill">Category</span>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-media">
+          <img id="modal-img" src="" alt="" />
+          <div id="modal-img-fallback" class="modal-media-fallback">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="modal-img-path-label">Preview image</span>
+          </div>
+        </div>
+
+        <div class="modal-info">
+          <h4 id="modal-subtitle">Detailed Overview</h4>
+          <p id="modal-p1"></p>
+          <p id="modal-p2"></p>
+          <ul id="modal-bullets" class="modal-bullets"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="modal-prev" class="modal-nav-btn" type="button">&larr; Previous</button>
+        <span id="modal-counter" class="modal-counter">1 / 6</span>
+        <button id="modal-next" class="modal-nav-btn" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FEATURES = [
+        {
+          title: "Playlist Reordering",
+          tag: "Your favorites first, Christmas playlists last",
+          image: "pics/feature1-reorder.png",
+          subtitle: "'Everything in its Right Place'",
+          p1: "Reorder your playlists to your liking. Use presets first, then tweak manually with drag and drop. Save back to your server. and see it in your player",
+          p2: "Grouping: While Plex does not support nested playlists, you can group your playlists in up to four sections simply by assigning them to one of four playlist placement categories. Your playlist will still have the same title, but are resorted as chosen, using a hidden function in Plex. ",
+          bullets: [
+            "Presets: Smart playlists first, Smart playlists last, A-Z, Z-A, Group.",
+            "Drag and Drop by long-press on the playlist",
+            "Save to your server to let the player pick it up."
+          ]
+        },
+        {
+          title: "Intelligent Shuffle",
+          tag: "No more 'two in a row'",
+          image: "pics/feature2-shuffle.png",
+          subtitle: "'Make it less random to make it feel more random' (Steve Jobs)",
+          p1: "In the Playlist Editor, use preset Intelligent Shuffle to avoid clusters of the same artists with 'Artist Balanced' or from the same album with 'Album Balanced'in your playlist.",
+          p2: "Save the shuffle to your server so that your player can pick it up.",
+          bullets: [
+            "Presets: 'Pure Random' (Arithmetical Randomness, 'Artist Balanced' to avoid clusters of the same artist, 'Album Balanced' to avoid clusters of the same album too.",
+            "Save back to your server to make it available for your player."
+          ]
+        },
+        {
+          title: "Copy - Move - Remove",
+          tag: "Batch actions",
+          image: "pics/feature3-batch.png",
+          subtitle: "'Move it'",
+          p1: "In Playlist Editor, select tracks by long-press on the titles. Then press 'Use selected' and copy the selected tracks to a new playlist or an existing one.",
+          p2: "Similarly, you may also delete selected tracks or move them to another position in your playlist.",
+          bullets: [
+            "Select more than one track with long-pressing on the titles.",
+            "Press button 'Use selected' and choose to delete, move or copy them.",
+          ]
+        },
+        {
+          title: "Find Any Track",
+          tag: "Search across playlists",
+          image: "pics/feature5-search.png",
+          subtitle: "'Searching for the Heart of Gold'",
+          p1: "Enter the name of the artist and/or the track's title. The search function returns a list of all your playlists that contain the searched track, even if the spelling is different. Set the accuracy level yourself",
+          p2: "As the track does not know in which playlist it lives, MetahelperFP must perform a complete database search under the hood. Very large playlists in your library can slow that down. For that reason, Metahelper may include only playlists up to a specific number of tracks in the search. The appropriate level depends on the number of large playlists, their size, the power of your system. Set the appropriate level yourself.",
+          bullets: [
+            "Search across your playlists with adjustable accuracy",
+            "Fine-tune the search to your needs."
+          ]
+        },
+        {
+          title: "Find and Remove the Duplicates",
+          tag: "",
+          image: "pics/feature5-dedupe.png",
+          subtitle: "''Double Trouble''",
+          p1: " Find Duplicates in a playlist automatically and remove them.",
+          p2: "Duplicates in smart playlists cannot be removed by this action as they are rule-based. Set up a rule instead, e.g. by assigning specific track moods. Tip: 'EXtraPLayer' excludes the mood 'Duplicate' from its Autoplay function.",
+          bullets: [
+            "Select a playlist to see if it has any duplicate tracks",
+            "Set an appropriate accuracy level",
+            "Tap on 'Find Duplicates' and remove one of the tracks found."
+          ]
+        },
+        {
+          title: "Merge playlists into one",
+          tag: "Combine to a new playlist",
+          image: "pics/feature6-merge.png",
+          subtitle: "'Better together'",
+          p1: "Gather all tracks and create a new one. Deduplicate on the way.",
+          p2: "Your original playlists remain untouched.\n\nYour plex server may take a while to update your library.",
+          bullets: [
+            "Choose two or more playlists from your library.",
+            "Assign a name. Save to create.",
+          ]
+        }
+      ];
+
+      const modal = document.getElementById("feature-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalTag = document.getElementById("modal-tag");
+      const modalImg = document.getElementById("modal-img");
+      const modalFallback = document.getElementById("modal-img-fallback");
+      const modalImgPathLabel = document.getElementById("modal-img-path-label");
+      const modalSubtitle = document.getElementById("modal-subtitle");
+      const modalP1 = document.getElementById("modal-p1");
+      const modalP2 = document.getElementById("modal-p2");
+      const modalBullets = document.getElementById("modal-bullets");
+      const modalCounter = document.getElementById("modal-counter");
+      const closeBtn = document.getElementById("modal-close");
+      const prevBtn = document.getElementById("modal-prev");
+      const nextBtn = document.getElementById("modal-next");
+
+      let currentIndex = 0;
+      let lastTrigger = null;
+
+      function renderFeature(index) {
+        currentIndex = (index + FEATURES.length) % FEATURES.length;
+        const item = FEATURES[currentIndex];
+
+        modalTitle.textContent = item.title;
+        modalTag.textContent = item.tag;
+        modalSubtitle.textContent = item.subtitle;
+        modalP1.textContent = item.p1;
+        modalP2.textContent = item.p2;
+        modalCounter.textContent = (currentIndex + 1) + " / " + FEATURES.length;
+
+        modalImg.style.display = "block";
+        modalFallback.style.display = "none";
+        modalImg.src = item.image;
+        modalImg.alt = item.title + " preview";
+        modalImgPathLabel.textContent = "Image: " + item.image;
+
+        modalImg.onerror = function () {
+          modalImg.style.display = "none";
+          modalFallback.style.display = "flex";
+        };
+
+        modalBullets.innerHTML = "";
+        item.bullets.forEach(function (text) {
+          const li = document.createElement("li");
+          li.textContent = text;
+          modalBullets.appendChild(li);
+        });
+      }
+
+      function openModal(index, triggerEl) {
+        lastTrigger = triggerEl || null;
+        renderFeature(index);
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (lastTrigger) {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll(".feature-card[data-feature]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const idx = parseInt(card.getAttribute("data-feature"), 10);
+          openModal(idx, card);
+        });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const idx = parseInt(card.getAttribute("data-feature"), 10);
+            openModal(idx, card);
+          }
+        });
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      prevBtn.addEventListener("click", function () { renderFeature(currentIndex - 1); });
+      nextBtn.addEventListener("click", function () { renderFeature(currentIndex + 1); });
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!modal.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") renderFeature(currentIndex - 1);
+        if (e.key === "ArrowRight") renderFeature(currentIndex + 1);
+      });
+    })();
+  </script>
 </body>
 
 </html>
