@@ -587,8 +587,7 @@
     }
 
     /* -Bildcontainer, optimiert für 3:4-optimal 600-800, Collage möglich */
-    .modal-backdrop {
-      .modal-media {
+    .modal-media {
         background: rgba(5, 26, 36, 0.65);
         border: 1px solid var(--border-color);
         border-radius: var(--radius-md);
@@ -1322,7 +1321,7 @@
 
       <div class="faq-container">
         <!-- FAQ 1 -->
-        <details class="faq-item" open>
+        <details class="faq-item">
           <summary class="faq-question">
             <span>Can I safely use this app with my Plex Media Server?</span>
             <svg class="faq-icon-arrow" viewBox="0 0 24 24">
@@ -1330,14 +1329,15 @@
             </svg>
           </summary>
           <div class="faq-answer">
-            <strong>Yes.</strong> MetahelperFP uses the official Plex protocol to link to your server. It stores
-            credentials and configurations purely on your own device (local storage). There is no other server than your
-            own plex server involved.
-            <br>To revoke the authorization token used by this app at any time, log in to your Plex Web App
-            (https://app.plex.tv), go to Settings &rarr; Authorized Devices, locate "Metahelper FP", and click the red
-            "X" (Remove) next to it. This permanently invalidates the token. You would need to reauthenticate to use
-            this app again.
-            <br /> </p>
+            <p>
+              <strong>Yes.</strong> MetahelperFP uses the official Plex protocol to link to your server. It stores
+              credentials and configurations purely on your own device (local storage). There is no other server than your
+              own plex server involved.
+              <br>To revoke the authorization token used by this app at any time, log in to your Plex Web App
+              (https://app.plex.tv), go to Settings &rarr; Authorized Devices, locate "Metahelper FP", and click the red
+              "X" (Remove) next to it. This permanently invalidates the token. You would need to reauthenticate to use
+              this app again.
+            </p>
           </div>
         </details>
 
